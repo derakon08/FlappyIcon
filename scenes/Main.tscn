@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3 uid="uid://bbeu5b6mqjdb4"]
+
+[ext_resource type="Shader" path="res://scenes/Background.gdshader" id="1_j323r"]
+[ext_resource type="Script" path="res://scenes/Main.cs" id="1_lngbl"]
+[ext_resource type="Texture2D" uid="uid://bg45fv4trgeym" path="res://images/motherwall.png" id="2_oal04"]
+[ext_resource type="Script" path="res://scenes/BG.cs" id="4_yld2a"]
+[ext_resource type="PackedScene" uid="uid://ch8o2vr4bx0mh" path="res://scenes/menu.tscn" id="6_ajh6n"]
+[ext_resource type="PackedScene" uid="uid://cm7ojmltiox2u" path="res://scenes/uiScore.tscn" id="6_gegdb"]
+
+[sub_resource type="GDScript" id="GDScript_7htko"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2keps"]
+shader = ExtResource("1_j323r")
+shader_parameter/scroll_speed = 0.1
+script = SubResource("GDScript_7htko")
+
+[node name="Main" type="Node"]
+script = ExtResource("1_lngbl")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_2keps")
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.011
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 3.69604
+offset_bottom = 1.87195
+texture = ExtResource("2_oal04")
+expand_mode = 1
+script = ExtResource("4_yld2a")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(586, 344)
+limit_left = 0
+limit_top = 0
+limit_right = 1155
+limit_bottom = 655
+
+[node name="uiScore" parent="." instance=ExtResource("6_gegdb")]
+visible = false
+z_index = 1
+offset_bottom = 0.0
+
+[node name="Menu" parent="." instance=ExtResource("6_ajh6n")]
+z_index = 1

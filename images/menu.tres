@@ -1,0 +1,13 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://c720f66205r0j"]
+
+[ext_resource type="FontFile" uid="uid://d0q0bovnvy3gy" path="res://images/lunchds.ttf" id="1_w3iqb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m4svg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7gaul"]
+
+[resource]
+default_font = ExtResource("1_w3iqb")
+Button/styles/focus = SubResource("StyleBoxEmpty_m4svg")
+LineEdit/fonts/font = ExtResource("1_w3iqb")
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_7gaul")

@@ -1,0 +1,108 @@
+[gd_scene load_steps=8 format=3 uid="uid://bvgxayj8vovqx"]
+
+[ext_resource type="Texture2D" uid="uid://bom1hu07aju28" path="res://images/electrocutedIcon.png" id="1_at4bb"]
+[ext_resource type="Script" path="res://scenes/finishAnimation.cs" id="1_m0i2m"]
+
+[sub_resource type="Gradient" id="Gradient_e0u74"]
+offsets = PackedFloat32Array(0, 0.413333, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.32, 0.32, 0.32, 1, 1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cw1r8"]
+atlas = ExtResource("1_at4bb")
+region = Rect2(254, 0, 127, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0foij"]
+atlas = ExtResource("1_at4bb")
+region = Rect2(127, 0, 127, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxg2p"]
+atlas = ExtResource("1_at4bb")
+region = Rect2(0, 0, 127, 138)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v7jha"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cw1r8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0foij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxg2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0foij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cw1r8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0foij")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_m0i2m")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+scale = Vector2(0.34, 0.327)
+amount = 10
+lifetime = 3.0
+speed_scale = 1.65
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 45.3
+initial_velocity_max = 85.71
+linear_accel_min = 8.08
+linear_accel_max = 21.21
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+color = Color(1, 0.831373, 0.105882, 1)
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="."]
+position = Vector2(0, -4)
+amount = 20
+lifetime = 1.3
+speed_scale = 1.5
+emission_shape = 1
+emission_sphere_radius = 30.0
+direction = Vector2(0.5, -1)
+spread = 30.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 100.71
+initial_velocity_max = 100.71
+linear_accel_min = -64.65
+linear_accel_max = -64.65
+damping_max = 20.202
+scale_amount_min = 10.0
+scale_amount_max = 10.0
+color = Color(0, 0, 0, 1)
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="."]
+scale = Vector2(0.34, 0.327)
+emitting = false
+amount = 40
+lifetime = 3.0
+one_shot = true
+speed_scale = 13.0
+explosiveness = 1.0
+lifetime_randomness = 0.5
+emission_shape = 2
+emission_sphere_radius = 30.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_e0u74")
+
+[node name="Animation" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.34, 0.327)
+sprite_frames = SubResource("SpriteFrames_v7jha")
+autoplay = "default"
+frame_progress = 0.901145

@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://ptvchdpr1r1m"]
+
+[ext_resource type="Script" path="res://scenes/flappybot.cs" id="1_h1jf0"]
+[ext_resource type="Texture2D" uid="uid://bs0ucadfdxqfi" path="res://icon.svg" id="1_isob8"]
+[ext_resource type="Texture2D" uid="uid://bx4mve4yepsjr" path="res://images/animatedIcon.png" id="2_bhb0h"]
+[ext_resource type="Texture2D" uid="uid://dd12x7deltfwl" path="res://images/stunnedIcon.png" id="4_6cc3a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8uy3y"]
+atlas = ExtResource("2_bhb0h")
+region = Rect2(256, 0, 128, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggqa5"]
+atlas = ExtResource("2_bhb0h")
+region = Rect2(128, 0, 128, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcna8"]
+atlas = ExtResource("2_bhb0h")
+region = Rect2(0, 0, 128, 261)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6wghh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_isob8")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8uy3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggqa5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcna8")
+}],
+"loop": true,
+"name": &"flap",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_6cc3a")
+}],
+"loop": true,
+"name": &"stunned",
+"speed": 0.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_joa2w"]
+size = Vector2(123.529, 116.208)
+
+[node name="flappybot" type="CharacterBody2D"]
+scale = Vector2(0.34, 0.327)
+collision_mask = 6
+script = ExtResource("1_h1jf0")
+
+[node name="icon" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_6wghh")
+animation = &"fall"
+autoplay = "fall"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.80492e-06, -3.05811)
+shape = SubResource("RectangleShape2D_joa2w")

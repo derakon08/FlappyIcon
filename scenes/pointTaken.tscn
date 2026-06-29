@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://d37w32vg2aggw"]
+
+[ext_resource type="Script" path="res://scenes/pointTaken.cs" id="1_wu14o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbeyh"]
+size = Vector2(38, 185)
+
+[node name="Node" type="Node2D"]
+position = Vector2(75.1568, 292.353)
+script = ExtResource("1_wu14o")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(1, 0.8)
+shape = SubResource("RectangleShape2D_rbeyh")
+
+[connection signal="body_entered" from="Area2D" to="." method="_GotThePoint"]

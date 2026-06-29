@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://dfnqytcwrvopd"]
+
+[ext_resource type="Script" path="res://scenes/autoflapper.cs" id="1_tq7j0"]
+[ext_resource type="Texture2D" uid="uid://bs0ucadfdxqfi" path="res://icon.svg" id="2_ud1xa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fo8jc"]
+size = Vector2(531.5, 47)
+
+[node name="autoflapper" type="Node2D" groups=["disposable"]]
+script = ExtResource("1_tq7j0")
+
+[node name="WallDetector" type="Area2D" parent="."]
+disable_mode = 2
+collision_layer = 8
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallDetector"]
+position = Vector2(255.25, 33.5)
+shape = SubResource("RectangleShape2D_fo8jc")
+
+[node name="Cooldown" type="Timer" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("2_ud1xa")
+
+[connection signal="area_entered" from="WallDetector" to="." method="_WallDetectorEntered"]
+[connection signal="area_exited" from="WallDetector" to="." method="_WallDetectorExited"]

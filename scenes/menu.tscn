@@ -1,0 +1,532 @@
+[gd_scene load_steps=17 format=3 uid="uid://ch8o2vr4bx0mh"]
+
+[ext_resource type="FontFile" uid="uid://d0q0bovnvy3gy" path="res://images/lunchds.ttf" id="1_bp2u5"]
+[ext_resource type="Script" path="res://scenes/buttonControl.cs" id="1_fvkb0"]
+[ext_resource type="Texture2D" uid="uid://bj0yqk54cb0xg" path="res://images/UI_Flat_Button_Large_Lock_01a1.png" id="2_a8c7r"]
+[ext_resource type="Script" path="res://scenes/autoflappydiff.cs" id="4_w680e"]
+[ext_resource type="Script" path="res://scenes/Leadboard.cs" id="5_tnbs2"]
+[ext_resource type="Texture2D" uid="uid://idxxhspcf1id" path="res://images/UI_Flat_Frame_01_Standard.png" id="5_utjqh"]
+[ext_resource type="Texture2D" uid="uid://dbony0ujo5yfy" path="res://images/UI_Flat_Banner_01_Downward.png" id="5_xtdtg"]
+[ext_resource type="Theme" uid="uid://c720f66205r0j" path="res://images/menu.tres" id="7_l8pg1"]
+[ext_resource type="Texture2D" uid="uid://cimbte7xu2xn0" path="res://images/UI_Flat_Cross_Large.png" id="8_0yd6d"]
+
+[sub_resource type="FontVariation" id="FontVariation_f0l8x"]
+base_font = ExtResource("1_bp2u5")
+
+[sub_resource type="Theme" id="Theme_77r3k"]
+default_font = SubResource("FontVariation_f0l8x")
+
+[sub_resource type="Theme" id="Theme_qxr83"]
+default_font = ExtResource("1_bp2u5")
+default_font_size = 50
+
+[sub_resource type="Theme" id="Theme_5uvrw"]
+default_font = ExtResource("1_bp2u5")
+default_font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_qnqmg"]
+font = ExtResource("1_bp2u5")
+font_size = 19
+font_color = Color(0.992157, 1, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_il4im"]
+font = ExtResource("1_bp2u5")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_owiwi"]
+font = ExtResource("1_bp2u5")
+font_size = 11
+font_color = Color(0.952941, 0, 0, 1)
+outline_size = 3
+outline_color = Color(1, 1, 0, 1)
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_77r3k")
+
+[node name="Control" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_fvkb0")
+
+[node name="StartButton" type="Button" parent="Control"]
+custom_minimum_size = Vector2(460, 170)
+layout_mode = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 335.0
+offset_top = 163.0
+offset_right = 776.0
+offset_bottom = 293.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme = SubResource("Theme_qxr83")
+theme_override_colors/font_hover_pressed_color = Color(0.788235, 0, 0.611765, 1)
+theme_override_colors/font_hover_color = Color(0.109804, 0.486275, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.788235, 0, 0.611765, 1)
+theme_override_colors/font_focus_color = Color(0.854902, 0, 0.662745, 1)
+theme_override_colors/font_color = Color(0.215686, 0.839216, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(0, 0.145098, 0.2, 1)
+theme_override_colors/icon_focus_color = Color(0, 0.145098, 0.2, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0.164706, 0.486275, 1)
+theme_override_colors/icon_hover_color = Color(0, 0.239216, 0.305882, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0.239216, 0.305882, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0.239216, 0.305882, 1)
+theme_override_constants/outline_size = 20
+theme_override_constants/icon_max_width = 465
+text = "Press to start!"
+icon = ExtResource("2_a8c7r")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="ArcadeButton" type="Button" parent="Control"]
+custom_minimum_size = Vector2(250, 90)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 450.0
+offset_top = 409.0
+offset_right = 660.0
+offset_bottom = 459.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme = SubResource("Theme_5uvrw")
+theme_override_colors/font_disabled_color = Color(1, 0.772549, 0.47451, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.992157, 0.960784, 1)
+theme_override_colors/font_hover_color = Color(1, 0.772549, 0.47451, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.772549, 0.47451, 1)
+theme_override_colors/font_focus_color = Color(1, 0.772549, 0.47451, 1)
+theme_override_colors/font_color = Color(1, 0.772549, 0.47451, 1)
+theme_override_colors/font_outline_color = Color(0.215686, 0.839216, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0.568627, 0.372549, 1)
+theme_override_colors/icon_focus_color = Color(0, 0.564706, 0.356863, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0.439216, 0.176471, 1)
+theme_override_colors/icon_hover_color = Color(0, 0.564706, 0.356863, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0.439216, 0.176471, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0.564706, 0.356863, 1)
+theme_override_constants/outline_size = 5
+text = "Leaderboards"
+icon = ExtResource("2_a8c7r")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="autoflappydiff" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 66.4166
+offset_top = 370.174
+offset_right = 104.417
+offset_bottom = 405.174
+script = ExtResource("4_w680e")
+
+[node name="addDebug" type="Button" parent="autoflappydiff"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 569.0
+offset_top = 1.0
+offset_right = 605.0
+offset_bottom = 32.0
+text = "+++"
+
+[node name="subtractDebug" type="Button" parent="autoflappydiff"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 408.0
+offset_top = -2.0
+offset_right = 454.0
+offset_bottom = 35.0
+text = "---"
+
+[node name="Label" type="Label" parent="autoflappydiff"]
+layout_mode = 0
+offset_left = 1001.58
+offset_top = 246.826
+offset_right = 1072.58
+offset_bottom = 269.826
+text = "Final ver.
+"
+
+[node name="Leadboard" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(250, 350)
+layout_mode = 0
+offset_left = 450.0
+offset_top = 700.0
+offset_right = 700.0
+offset_bottom = 1123.0
+texture = ExtResource("5_utjqh")
+script = ExtResource("5_tnbs2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Leadboard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 58.0
+offset_right = -13.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HighScore0" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore0"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore0"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore0"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="HighScore1" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore1"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore1"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore1"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="HighScore2" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore2"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore2"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore2"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="HighScore3" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore3"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore3"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore3"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="HighScore4" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore4"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore4"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore4"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="HighScore5" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore5"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore5"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore5"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="HighScore6" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore6"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore6"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore6"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="HighScore7" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore7"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore7"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore7"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="HighScore8" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore8"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore8"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore8"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="HighScore9" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="User" type="Label" parent="Leadboard/VBoxContainer/HighScore9"]
+custom_minimum_size = Vector2(45, 23)
+layout_mode = 2
+text = "AAA"
+
+[node name="Score" type="Label" parent="Leadboard/VBoxContainer/HighScore9"]
+custom_minimum_size = Vector2(50, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0000p"
+label_settings = SubResource("LabelSettings_qnqmg")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Leadboard/VBoxContainer/HighScore9"]
+custom_minimum_size = Vector2(100, 23)
+layout_mode = 2
+text = "00:00:00:000"
+label_settings = SubResource("LabelSettings_qnqmg")
+
+[node name="Control" type="Control" parent="Leadboard/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="NameSignature" type="HBoxContainer" parent="Leadboard/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Leadboard/VBoxContainer/NameSignature"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Your Tag:"
+label_settings = SubResource("LabelSettings_il4im")
+horizontal_alignment = 1
+
+[node name="TextEdit" type="LineEdit" parent="Leadboard/VBoxContainer/NameSignature"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+focus_mode = 1
+mouse_force_pass_scroll_events = false
+theme = ExtResource("7_l8pg1")
+theme_override_font_sizes/font_size = 19
+placeholder_text = "AAA"
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
+caret_blink = true
+caret_blink_interval = 0.95
+
+[node name="Button" type="Button" parent="Leadboard/VBoxContainer/NameSignature/TextEdit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_l8pg1")
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="Leadboard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -10.0
+offset_right = -172.0
+offset_bottom = -399.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.97917, 2.05469)
+texture = ExtResource("5_xtdtg")
+
+[node name="Label" type="Label" parent="Leadboard/TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = 12.4335
+offset_right = -17.0
+offset_bottom = -6.56656
+text = "HIGHSCORES	"
+label_settings = SubResource("LabelSettings_owiwi")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Leadboard"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 532.0
+offset_top = -103.0
+offset_right = 333.0
+offset_bottom = -447.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(0.862745, 0.239216, 0.25098, 1)
+theme_override_colors/icon_pressed_color = Color(0.811765, 0.0588235, 0.0627451, 1)
+theme_override_colors/icon_hover_color = Color(0.811765, 0.0588235, 0.0627451, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.811765, 0.0588235, 0.0627451, 1)
+theme_override_colors/icon_disabled_color = Color(0.862745, 0.239216, 0.25098, 1)
+disabled = true
+icon = ExtResource("8_0yd6d")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Timer" type="Timer" parent="Leadboard"]
+
+[connection signal="pressed" from="autoflappydiff/addDebug" to="autoflappydiff" method="_AddingPressed"]
+[connection signal="pressed" from="autoflappydiff/subtractDebug" to="autoflappydiff" method="_SubtractPressed"]
+[connection signal="focus_entered" from="Leadboard/VBoxContainer/NameSignature/TextEdit" to="Leadboard" method="_OnTagEditFocusChanged"]
+[connection signal="focus_exited" from="Leadboard/VBoxContainer/NameSignature/TextEdit" to="Leadboard" method="_OnTagEditFocusChanged"]
+[connection signal="pressed" from="Leadboard/VBoxContainer/NameSignature/TextEdit/Button" to="Leadboard" method="_GrabFocusOnTag"]

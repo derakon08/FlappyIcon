@@ -1,0 +1,78 @@
+[gd_scene load_steps=7 format=3 uid="uid://cm7ojmltiox2u"]
+
+[ext_resource type="FontFile" uid="uid://d0q0bovnvy3gy" path="res://images/lunchds.ttf" id="1_7kna3"]
+[ext_resource type="Script" path="res://scenes/uiScore.cs" id="1_l87y6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_srm6q"]
+font = ExtResource("1_7kna3")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_tel4d"]
+font = ExtResource("1_7kna3")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_tqh2i"]
+font = ExtResource("1_7kna3")
+font_size = 35
+font_color = Color(0.403922, 0.403922, 0.403922, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hnyay"]
+font = ExtResource("1_7kna3")
+font_size = 35
+
+[node name="uiScore" type="Control"]
+custom_minimum_size = Vector2(1000, 600)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0, 1)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+script = ExtResource("1_l87y6")
+
+[node name="Labeling" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.03
+offset_left = 46.0
+offset_top = 37.0
+offset_right = -54.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="ScoreLabel" type="Label" parent="Labeling"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "Score:   "
+label_settings = SubResource("LabelSettings_srm6q")
+
+[node name="Label" type="Label" parent="Labeling"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+text = "Time:"
+label_settings = SubResource("LabelSettings_tel4d")
+horizontal_alignment = 2
+
+[node name="Hours" type="Label" parent="Labeling"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+label_settings = SubResource("LabelSettings_tqh2i")
+horizontal_alignment = 2
+
+[node name="Time" type="Label" parent="Labeling"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+text = "00:00:000 "
+label_settings = SubResource("LabelSettings_hnyay")
